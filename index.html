@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>真宗聖典聖語データブック（体験版デモ：仏説阿弥陀経）</title>
+    <meta name="description" content="『真宗聖典聖語データブック』の機能制限版Webデモです。収録経典のうち『仏説阿弥陀経』（99語）を検索・索引・参照できます。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <div class="title-row">
+                <h1>真宗聖典聖語データブック</h1>
+                <span class="demo-badge">体験版デモ｜仏説阿弥陀経 限定</span>
+            </div>
+            <p class="demo-subtitle">製品版（20経典・3,252語収録）のうち「仏説阿弥陀経」99語をお試しいただけます</p>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="語句・読み（ひらがな）で検索..." aria-label="聖語検索" />
+                    <button id="searchBtn" type="button">検索</button>
+                    <button id="resetSearchBtn" type="button" class="reset-search-btn">リセット</button>
+                </div>
+                <div class="filter-bar">
+                    <select id="dicFilter" aria-label="経典フィルター">
+                        <!-- Options populated by JS -->
+                    </select>
+                </div>
+                <div class="action-bar">
+                    <button id="openHelpBtn" type="button" class="help-btn">ヘルプ</button>
+                </div>
+            </div>
+            <div class="index-container" id="indexContainer">
+                <div class="index-rows" id="indexRows">
+                    <button type="button" class="index-row-btn" data-row="あ">あ行</button>
+                    <button type="button" class="index-row-btn" data-row="か">か行</button>
+                    <button type="button" class="index-row-btn" data-row="さ">さ行</button>
+                    <button type="button" class="index-row-btn" data-row="た">た行</button>
+                    <button type="button" class="index-row-btn" data-row="な">な行</button>
+                    <button type="button" class="index-row-btn" data-row="は">は行</button>
+                    <button type="button" class="index-row-btn" data-row="ま">ま行</button>
+                    <button type="button" class="index-row-btn" data-row="や">や行</button>
+                    <button type="button" class="index-row-btn" data-row="ら">ら行</button>
+                    <button type="button" class="index-row-btn" data-row="わ">わ行</button>
+                </div>
+                <div class="index-chars" id="indexChars" style="display: none;">
+                    <!-- 選択された行の文字がJSで追加されます -->
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="list-pane">
+                <div class="list-header">
+                    <span id="resultCount">0 件</span>
+                    <span class="list-scope-note">仏説阿弥陀経</span>
+                </div>
+                <ul id="wordList" class="word-list">
+                    <!-- Word list items populated by JS -->
+                </ul>
+            </div>
+            <div class="detail-pane" id="detailPane">
+                <div class="empty-state">
+                    <p>左側のリストから聖語を選択してください</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="help-modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="help-modal-content">
+            <div class="help-modal-header">
+                <h2 id="helpModalTitle">ヘルプ</h2>
+                <button id="closeHelpBtn" type="button" class="close-btn">閉じる</button>
+            </div>
+            <div class="help-modal-body">
+                <h3>真宗聖典聖語データブック（体験版デモ）の使い方</h3>
+                <div class="help-section demo-notice-box">
+                    <h4>■ 機能制限版デモについて</h4>
+                    <p>本Webアプリは Windows 版『真宗聖典聖語データブック』の機能制限版デモです。収録経典のうち<strong>『仏説阿弥陀経』（99語）</strong>のみに限定して公開しています。製品版では『仏説大無量寿経』『仏説観無量寿経』『教行信証』『歎異抄』『三帖和讃』など全20経典・3,252語をご利用いただけます。</p>
+                </div>
+                <div class="help-section">
+                    <h4>■ 語句検索</h4>
+                    <p>検索ボックスに調べたい語句または読み（ひらがな）を入力し、「検索」ボタン（または Enter キー）を押してください。見出し語と読みを対象に検索を行います（濁点・半濁点・拗音もゆらぎ検索に対応）。</p>
+                </div>
+                <div class="help-section">
+                    <h4>■ 五十音索引</h4>
+                    <p>検索ボックスの下にある「あ行」〜「わ行」のボタンをクリックすると、その行の文字（あ・い・う・え・お など）が表示されます。さらに文字をクリックすると、その文字で始まる聖語の一覧が左側に表示されます。</p>
+                </div>
+                <div class="help-section">
+                    <h4>■ 詳細表示</h4>
+                    <p>左側のリストから聖語をクリックすると、右側に読み・見出し語・語義・収録文・解説・『真宗聖典（東）』『浄土真宗聖典（西）』のページ番号が表示されます。</p>
+                </div>
+                <div class="help-section">
+                    <h4>■ リセット</h4>
+                    <p>「リセット」ボタンを押すと、検索条件と索引の選択を解除し、『仏説阿弥陀経』全99語の一覧に戻ります。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="./data/amida-data.js"></script>
+    <script defer src="./app.js"></script>
+</body>
+</html>
